@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Java Access Modifiers</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<div class="background">
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+</div>
+
+<header class="navbar">
+
+<div class="logo">☕ Java Journey</div>
+
+<nav class="nav-links">
+
+<a href="../index.html">Journey</a>
+<a href="variables.html">Variables</a>
+<a href="operators.html">Operators</a>
+<a href="methods.html">Methods</a>
+<a href="strings.html">Strings</a>
+<a href="constructors.html">Constructors</a>
+<a href="static.html">Static</a>
+<a href="access-modifiers.html">Access</a>
+<a href="interfaces.html">Interfaces</a>
+<a href="oop.html">OOP</a>
+<a href="exceptions.html">Exceptions</a>
+<a href="threads.html">Threads</a>
+<a href="jvm.html">JVM</a>
+<a href="interview.html">Interview</a>
+
+</nav>
+
+</header>
+
+
+<section class="page">
+
+<h1>Java Access Modifiers</h1>
+
+<p>
+Access modifiers control the visibility of classes, methods, variables, and constructors. They are fundamental to encapsulation.
+</p>
+
+<div class="theory">
+
+<h2>4 Types of Access Modifiers</h2>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin:30px 0;">
+
+<div style="padding:25px; background:rgba(95, 191, 126, 0.1); border-radius:12px; border:1px solid rgba(95, 191, 126, 0.3);">
+<h3 style="color:#5fbf7e; margin-bottom:15px;">1. public</h3>
+<p style="color:#aaa; font-size:14px; margin-bottom:15px;">Accessible everywhere</p>
+<pre style="font-size:12px;">public class Car { }
+public void start() { }
+public int speed;</pre>
+</div>
+
+<div style="padding:25px; background:rgba(211, 175, 95, 0.1); border-radius:12px; border:1px solid rgba(211, 175, 95, 0.3);">
+<h3 style="color:#d3af5f; margin-bottom:15px;">2. protected</h3>
+<p style="color:#aaa; font-size:14px; margin-bottom:15px;">Accessible in same package & subclasses</p>
+<pre style="font-size:12px;">protected void drive() { }
+protected String model;</pre>
+</div>
+
+<div style="padding:25px; background:rgba(255, 107, 107, 0.1); border-radius:12px; border:1px solid rgba(255, 107, 107, 0.3);">
+<h3 style="color:#ff6b6b; margin-bottom:15px;">3. private</h3>
+<p style="color:#aaa; font-size:14px; margin-bottom:15px;">Accessible only in same class</p>
+<pre style="font-size:12px;">private void secret() { }
+private int password;</pre>
+</div>
+
+<div style="padding:25px; background:rgba(155, 126, 217, 0.1); border-radius:12px; border:1px solid rgba(155, 126, 217, 0.3);">
+<h3 style="color:#9b7ed9; margin-bottom:15px;">4. default</h3>
+<p style="color:#aaa; font-size:14px; margin-bottom:15px;">Accessible in same package only</p>
+<pre style="font-size:12px;">(no keyword)
+void defaultMethod() { }
+String packageVar;</pre>
+</div>
+
+</div>
+
+</div>
+
+<div class="theory">
+
+<h2>Access Level Comparison</h2>
+
+<table style="width:100%; border-collapse:collapse; margin:20px 0;">
+<tr style="border-bottom:1px solid rgba(255,255,255,0.2);">
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Modifier</th>
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Same Class</th>
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Same Package</th>
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Subclass</th>
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Other Package</th>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">public</td>
+<td style="padding:12px; color:#5fbf7e;">✓</td>
+<td style="padding:12px; color:#5fbf7e;">✓</td>
+<td style="padding:12px; color:#5fbf7e;">✓</td>
+<td style="padding:12px; color:#5fbf7e;">✓</td>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">protected</td>
+<td style="padding:12px; color:#5fbf7e;">✓</td>
+<td style="padding:12px; color:#5fbf7e;">✓</td>
+<td style="padding:12px; color:#5fbf7e;">✓</td>
+<td style="padding:12px; color:#ff6b6b;">✗</td>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">default</td>
+<td style="padding:12px; color:#5fbf7e;">✓</td>
+<td style="padding:12px; color:#5fbf7e;">✓</td>
+<td style="padding:12px; color:#ff6b6b;">✗</td>
+<td style="padding:12px; color:#ff6b6b;">✗</td>
+</tr>
+<tr>
+<td style="padding:12px; color:#aaa;">private</td>
+<td style="padding:12px; color:#5fbf7e;">✓</td>
+<td style="padding:12px; color:#ff6b6b;">✗</td>
+<td style="padding:12px; color:#ff6b6b;">✗</td>
+<td style="padding:12px; color:#ff6b6b;">✗</td>
+</tr>
+</table>
+
+</div>
+
+<div class="theory">
+
+<h2>Real-World Example - Bank Account</h2>
+
+<pre>
+public class BankAccount {
+    
+    // Private - only accessible within this class
+    private double balance;
+    private String accountNumber;
+    private String pin;
+    
+    // Public - accessible from anywhere
+    public String bankName = "ABC Bank";
+    public String branchLocation;
+    
+    // Public constructor
+    public BankAccount(String accNum, String pin) {
+        this.accountNumber = accNum;
+        this.pin = pin;
+        this.balance = 0;
+    }
+    
+    // Public method to deposit
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited: $" + amount);
+        }
+    }
+    
+    // Public method to withdraw
+    public void withdraw(double amount, String enteredPin) {
+        if (enteredPin.equals(pin)) {  // Security check
+            if (amount <= balance) {
+                balance -= amount;
+                System.out.println("Withdrawn: $" + amount);
+            } else {
+                System.out.println("Insufficient funds!");
+            }
+        } else {
+            System.out.println("Invalid PIN!");
+        }
+    }
+    
+    // Public method to check balance
+    public double getBalance() {
+        return balance;  // Controlled access
+    }
+}
+</pre>
+
+<p style="margin-top:20px;">This demonstrates <strong>encapsulation</strong> - keeping balance private and providing public methods to access it safely!</p>
+
+</div>
+
+<div class="theory">
+
+<h2>Where to Use Each Modifier</h2>
+
+<div style="margin:20px 0;">
+
+<h3 style="color:#5fa8d3; margin-bottom:15px;">For Classes:</h3>
+<ul style="color:#aaa; margin-left:20px;">
+<li><strong>public:</strong> Can be accessed from any other class</li>
+<li><strong>default:</strong> Can be accessed only from classes in the same package</li>
+<li><strong>Note:</strong> Classes cannot be <code>private</code> or <code>protected</code> (except inner classes)</li>
+</ul>
+
+<h3 style="color:#5fa8d3; margin:20px 0 15px;">For Members (Methods/Variables):</h3>
+<ul style="color:#aaa; margin-left:20px;">
+<li><strong>private:</strong> For internal class data (encapsulation)</li>
+<li><strong>public:</strong> For API methods others need to use</li>
+<li><strong>protected:</strong> For methods variables subclasses might need</li>
+<li><strong>default:</strong> For package-wide utility methods</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>Built with curiosity and code.</p>
+<p class="signature">MAAI</p>
+
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Learning Guide</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI!<br>Ask me about Java Access Modifiers - public, private, protected, or default!
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+
+</html>
+

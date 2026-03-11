@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Java Interfaces</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<div class="background">
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+</div>
+
+<header class="navbar">
+
+<div class="logo">☕ Java Journey</div>
+
+<nav class="nav-links">
+
+<a href="../index.html">Journey</a>
+<a href="variables.html">Variables</a>
+<a href="operators.html">Operators</a>
+<a href="methods.html">Methods</a>
+<a href="strings.html">Strings</a>
+<a href="constructors.html">Constructors</a>
+<a href="static.html">Static</a>
+<a href="access-modifiers.html">Access</a>
+<a href="interfaces.html">Interfaces</a>
+<a href="oop.html">OOP</a>
+<a href="exceptions.html">Exceptions</a>
+<a href="threads.html">Threads</a>
+<a href="jvm.html">JVM</a>
+<a href="interview.html">Interview</a>
+
+</nav>
+
+</header>
+
+
+<section class="page">
+
+<h1>Java Interfaces</h1>
+
+<p>
+An interface is a blueprint of a class. It defines what a class must do, not how. Interfaces enable multiple inheritance in Java.
+</p>
+
+<div class="theory">
+
+<h2>What is an Interface?</h2>
+
+<pre>
+// Interface declaration
+interface Drawable {
+    void draw();  // Abstract method - no body
+    
+    // In Java 8+, can have default methods
+    default void display() {
+        System.out.println("Displaying...");
+    }
+    
+    // In Java 8+, can have static methods
+    static void printInfo() {
+        System.out.println("Drawable interface");
+    }
+}
+
+// Class implementing interface
+class Circle implements Drawable {
+    @Override
+    public void draw() {
+        System.out.println("Drawing Circle");
+    }
+}
+</pre>
+
+<div style="margin-top:20px; padding:15px; background:rgba(95, 191, 126, 0.1); border-radius:8px;">
+<strong style="color:#5fbf7e;">💡 Key Points:</strong> Interfaces are 100% abstract (before Java 8). They define "WHAT" not "HOW".
+</div>
+
+</div>
+
+<div class="theory">
+
+<h2>Why Use Interfaces?</h2>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:20px; margin:30px 0;">
+
+<div style="padding:25px; background:rgba(95, 168, 211, 0.1); border-radius:12px; border:1px solid rgba(95, 168, 211, 0.3);">
+<h3 style="color:#5fa8d3; margin-bottom:15px;">Multiple Inheritance</h3>
+<p style="color:#aaa; font-size:14px;">A class can implement multiple interfaces, solving the diamond problem.</p>
+</div>
+
+<div style="padding:25px; background:rgba(155, 126, 217, 0.1); border-radius:12px; border:1px solid rgba(155, 126, 217, 0.3);">
+<h3 style="color:#9b7ed9; margin-bottom:15px;">Loose Coupling</h3>
+<p style="color:#aaa; font-size:14px;">Programs depend on abstractions (interfaces), not concrete implementations.</p>
+</div>
+
+<div style="padding:25px; background:rgba(95, 191, 126, 0.1); border-radius:12px; border:1px solid rgba(95, 191, 126, 0.3);">
+<h3 style="color:#5fbf7e; margin-bottom:15px;">Contract</h3>
+<p style="color:#aaa; font-size:14px;">Defines a contract that implementing classes must follow.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="theory">
+
+<h2>Real-World Example - Payment System</h2>
+
+<pre>
+// Interface - defines what all payments must do
+interface Payment {
+    void processPayment(double amount);
+    boolean validate();
+}
+
+// Different implementations
+class CreditCardPayment implements Payment {
+    private String cardNumber;
+    
+    public CreditCardPayment(String cardNumber) {
+        this.cardNumber = cardNumber;
+    }
+    
+    @Override
+    public void processPayment(double amount) {
+        System.out.println("Processing Credit Card: $" + amount);
+    }
+    
+    @Override
+    public boolean validate() {
+        return cardNumber.length() == 16;
+    }
+}
+
+class PayPalPayment implements Payment {
+    private String email;
+    
+    public PayPalPayment(String email) {
+        this.email = email;
+    }
+    
+    @Override
+    public void processPayment(double amount) {
+        System.out.println("Processing PayPal: $" + amount);
+    }
+    
+    @Override
+    public boolean validate() {
+        return email.contains("@");
+    }
+}
+
+class CryptoPayment implements Payment {
+    private String walletAddress;
+    
+    @Override
+    public void processPayment(double amount) {
+        System.out.println("Processing Crypto: $" + amount);
+    }
+    
+    @Override
+    public boolean validate() {
+        return walletAddress.startsWith("0x");
+    }
+}
+</pre>
+
+</div>
+
+<div class="theory">
+
+<h2>Multiple Interfaces</h2>
+
+<pre>
+interface Walkable {
+    void walk();
+}
+
+interface Runnable {
+    void run();
+}
+
+// Class implementing multiple interfaces
+class Robot implements Walkable, Runnable {
+    @Override
+    public void walk() {
+        System.out.println("Robot is walking");
+    }
+    
+    @Override
+    public void run() {
+        System.out.println("Robot is running");
+    }
+}
+</pre>
+
+</div>
+
+<div class="theory">
+
+<h2>Interface vs Abstract Class</h2>
+
+<table style="width:100%; border-collapse:collapse; margin:20px 0;">
+<tr style="border-bottom:1px solid rgba(255,255,255,0.2);">
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Aspect</th>
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Interface</th>
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Abstract Class</th>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">Methods</td>
+<td style="padding:12px; color:#aaa;">Abstract (before 8), can have default/static now</td>
+<td style="padding:12px; color:#aaa;">Can have both abstract and concrete</td>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">Variables</td>
+<td style="padding:12px; color:#aaa;">Only static final (constants)</td>
+<td style="padding:12px; color:#aaa;">Can have instance variables</td>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">Inheritance</td>
+<td style="padding:12px; color:#aaa;">Can implement multiple</td>
+<td style="padding:12px; color:#aaa;">Can extend only one</td>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">Constructors</td>
+<td style="padding:12px; color:#aaa;">No constructors</td>
+<td style="padding:12px; color:#aaa;">Can have constructors</td>
+</tr>
+<tr>
+<td style="padding:12px; color:#aaa;">Access Modifiers</td>
+<td style="padding:12px; color:#aaa;">Methods implicitly public</td>
+<td style="padding:12px; color:#aaa;">Can have any visibility</td>
+</tr>
+</table>
+
+</div>
+
+<div class="theory">
+
+<h2>Functional Interfaces & Lambda</h2>
+
+<p>An interface with only one abstract method is called Functional Interface. It can be used with Lambda expressions:</p>
+
+<pre>
+// Functional interface - only one abstract method
+@FunctionalInterface
+interface Calculator {
+    int calculate(int a, int b);
+}
+
+// Using lambda expressions
+public class Main {
+    public static void main(String[] args) {
+        // Addition
+        Calculator add = (a, b) -> a + b;
+        System.out.println(add.calculate(5, 3));  // 8
+        
+        // Subtraction  
+        Calculator sub = (a, b) -> a - b;
+        System.out.println(sub.calculate(10, 4));  // 6
+        
+        // Multiplication
+        Calculator mul = (a, b) -> a * b;
+        System.out.println(mul.calculate(4, 5));  // 20
+    }
+}
+</pre>
+
+<div style="margin-top:20px; padding:15px; background:rgba(95, 168, 211, 0.1); border-radius:8px;">
+<strong style="color:#5fa8d3;">💡 Common Functional Interfaces:</strong> Runnable, Comparator, ActionListener, Callable, Predicate
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>Built with curiosity and code.</p>
+<p class="signature">MAAI</p>
+
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Learning Guide</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI!<br>Ask me about Java Interfaces, multiple inheritance, or functional interfaces!
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+
+</html>
+

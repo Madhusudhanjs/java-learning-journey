@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>OOP Concepts</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<div class="background">
+<div class="layer layer1"></div>
+<div class="layer layer2"></div>
+<div class="layer layer3"></div>
+</div>
+
+<header class="navbar">
+
+<div class="logo">Java Journey</div>
+
+<nav class="nav-links">
+
+<a href="../index.html">Home</a>
+<a href="variables.html">Variables</a>
+<a href="stack-heap.html">Stack</a>
+<a href="arrays.html">Arrays</a>
+<a href="oop.html">OOP</a>
+<a href="exceptions.html">Exceptions</a>
+<a href="threads.html">Threads</a>
+<a href="collections.html">Collections</a>
+<a href="jvm.html">JVM</a>
+<a href="interview.html">Interview</a>
+<a href="cheatsheets.html">Cheat Sheets</a>
+<a href="timeline.html">Timeline</a>
+
+</nav>
+
+</header>
+
+
+<section class="page">
+
+<h1>Object-Oriented Programming</h1>
+
+<p>
+OOP organizes software around objects rather than functions. Learn the four pillars of OOP visually.
+</p>
+
+<div class="oop-grid">
+
+<div class="oop-card" onclick="showOOPDetail('class')">
+<h2>Class</h2>
+<p>A blueprint for creating objects.</p>
+</div>
+
+<div class="oop-card" onclick="showOOPDetail('object')">
+<h2>Object</h2>
+<p>An instance of a class.</p>
+</div>
+
+<div class="oop-card" onclick="showOOPDetail('encapsulation')">
+<h2>Encapsulation</h2>
+<p>Protecting data inside a class.</p>
+</div>
+
+<div class="oop-card" onclick="showOOPDetail('inheritance')">
+<h2>Inheritance</h2>
+<p>One class inherits from another.</p>
+</div>
+
+<div class="oop-card" onclick="showOOPDetail('polymorphism')">
+<h2>Polymorphism</h2>
+<p>One interface, multiple implementations.</p>
+</div>
+
+<div class="oop-card" onclick="showOOPDetail('abstraction')">
+<h2>Abstraction</h2>
+<p>Hiding complex details.</p>
+</div>
+
+</div>
+
+<div id="oopVisual" class="oop-visual" style="margin-top:60px; padding:40px; background:rgba(255,255,255,0.05); border-radius:15px; display:none;">
+</div>
+
+<div class="theory" style="margin-top:60px;">
+
+<h2>Class to Object</h2>
+
+<p>
+A <strong>class</strong> is like a blueprint, and an <strong>object</strong> is the actual house built from that blueprint.
+</p>
+
+<pre>
+class Person {
+    String name;
+    int age;
+}
+
+Person p = new Person();
+</pre>
+
+<p>
+When you use <code>new</code> keyword, Java creates an object in Heap memory and returns a reference to it.
+</p>
+
+</div>
+
+<div class="theory">
+
+<h2>Inheritance Hierarchy</h2>
+
+<div class="inheritance-visual" style="display:flex; flex-direction:column; align-items:center; gap:20px; margin-top:30px;">
+
+<div class="class-box" style="padding:15px 40px; background:#4da3ff; border-radius:8px; font-weight:bold;">Animal</div>
+
+<div style="height:30px; width:2px; background:#4da3ff;"></div>
+
+<div style="display:flex; gap:40px;">
+
+<div class="class-box" style="padding:15px 40px; background:#7b5cff; border-radius:8px; font-weight:bold;">Dog</div>
+
+<div class="class-box" style="padding:15px 40px; background:#7b5cff; border-radius:8px; font-weight:bold;">Cat</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<p>Built with curiosity and code.</p>
+<p class="signature">MAAI</p>
+
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Java Learning Assistant</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI!<br>Ask me about OOP concepts!
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

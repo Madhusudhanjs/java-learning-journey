@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JVM Architecture</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<div class="background">
+<div class="layer layer1"></div>
+<div class="layer layer2"></div>
+<div class="layer layer3"></div>
+</div>
+
+<header class="navbar">
+
+<div class="logo">Java Journey</div>
+
+<nav class="nav-links">
+
+<a href="../index.html">Home</a>
+<a href="variables.html">Variables</a>
+<a href="stack-heap.html">Stack</a>
+<a href="arrays.html">Arrays</a>
+<a href="oop.html">OOP</a>
+<a href="exceptions.html">Exceptions</a>
+<a href="threads.html">Threads</a>
+<a href="collections.html">Collections</a>
+<a href="jvm.html">JVM</a>
+<a href="interview.html">Interview</a>
+<a href="cheatsheets.html">Cheat Sheets</a>
+<a href="timeline.html">Timeline</a>
+
+</nav>
+
+</header>
+
+
+<section class="page">
+
+<h1>JVM Architecture</h1>
+
+<p>
+Understand how the Java Virtual Machine works internally.
+</p>
+
+<h2>How Java Code Executes</h2>
+
+<div class="jvm-diagram">
+
+<div class="jvm-component">
+<h3>📝 Source Code</h3>
+<p>Your .java files</p>
+</div>
+
+<div class="jvm-arrow">↓</div>
+
+<div class="jvm-component">
+<h3>⚙️ Compiler (javac)</h3>
+<p>Compiles to Bytecode (.class)</p>
+</div>
+
+<div class="jvm-arrow">↓</div>
+
+<div class="jvm-component">
+<h3>🔄 Class Loader</h3>
+<p>Loads classes into memory</p>
+</div>
+
+<div class="jvm-arrow">↓</div>
+
+<div class="jvm-component">
+<h3>🎯 Execution Engine</h3>
+<p>Interprets/JIT compiles bytecode</p>
+</div>
+
+<div class="jvm-arrow">↓</div>
+
+<div class="jvm-component">
+<h3>💾 Runtime Memory</h3>
+<p>Heap + Stack allocation</p>
+</div>
+
+</div>
+
+<div class="theory">
+
+<h2>Runtime Memory Areas</h2>
+
+<pre>
+┌─────────────────────────────────────┐
+│           HEAP                       │
+│  - Objects                          │
+│  - Arrays                           │
+│  - Shared across all threads         │
+│  - Garbage Collection happens here  │
+└─────────────────────────────────────┘
+
+┌─────────────────────────────────────┐
+│           STACK                     │
+│  - Method calls                     │
+│  - Local variables                  │
+│  - Each thread has its own stack     │
+└─────────────────────────────────────┘
+
+┌─────────────────────────────────────┐
+│        METHOD AREA                   │
+│  - Class definitions                │
+│  - Static variables                 │
+└─────────────────────────────────────┘
+
+┌─────────────────────────────────────┐
+│      PC REGISTER                    │
+│  - Current instruction address      │
+│  - Per-thread                       │
+└─────────────────────────────────────┘
+</pre>
+
+<h2>Garbage Collection</h2>
+
+<p>The GC automatically reclaims memory from objects that are no longer in use.</p>
+
+<pre>
+// GC will automatically clean up objects with no references
+Object obj = new Object();
+obj = null; // Object is now eligible for GC
+
+// Force GC (not guaranteed)
+System.gc();
+</pre>
+
+<h2>GC Algorithms</h2>
+
+<ul style="text-align:left; color:#ccc; line-height:2; margin-top:20px;">
+<li><strong>Serial GC:</strong> Single thread, stop-the-world</li>
+<li><strong>Parallel GC:</strong> Multiple threads, faster</li>
+<li><strong>G1 GC:</strong> Garbage First, default in Java 9+</li>
+<li><strong>ZGC:</strong> Low latency, scales well</li>
+</ul>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<p>Built with curiosity and code.</p>
+<p class="signature">MAAI</p>
+
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Java Learning Assistant</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI!<br>Ask me about JVM internals!
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Java Constructors</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<div class="background">
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+</div>
+
+<header class="navbar">
+
+<div class="logo">☕ Java Journey</div>
+
+<nav class="nav-links">
+
+<a href="../index.html">Journey</a>
+<a href="variables.html">Variables</a>
+<a href="operators.html">Operators</a>
+<a href="methods.html">Methods</a>
+<a href="strings.html">Strings</a>
+<a href="constructors.html">Constructors</a>
+<a href="static.html">Static</a>
+<a href="access-modifiers.html">Access</a>
+<a href="interfaces.html">Interfaces</a>
+<a href="oop.html">OOP</a>
+<a href="exceptions.html">Exceptions</a>
+<a href="threads.html">Threads</a>
+<a href="jvm.html">JVM</a>
+<a href="interview.html">Interview</a>
+
+</nav>
+
+</header>
+
+
+<section class="page">
+
+<h1>Java Constructors</h1>
+
+<p>
+Constructors are special methods used to initialize objects. They are called when an object is created using the <code>new</code> keyword.
+</p>
+
+<div class="theory">
+
+<h2>What is a Constructor?</h2>
+
+<pre>
+class Person {
+    String name;
+    int age;
+    
+    // Constructor - same name as class
+    Person(String n, int a) {
+        name = n;
+        age = a;
+    }
+}
+
+// Creating object - constructor is called
+Person p = new Person("John", 25);
+</pre>
+
+<div style="margin-top:20px; padding:20px; background:rgba(95, 191, 126, 0.1); border-radius:10px; border-left:3px solid #5fbf7e;">
+<strong style="color:#5fbf7e;">Key Points:</strong>
+<ul style="margin-top:10px; color:#aaa;">
+<li>Constructor name = Class name</li>
+<li>No return type (not even void)</li>
+<li>Called automatically when object is created</li>
+<li>Used to initialize object state</li>
+</ul>
+</div>
+
+</div>
+
+<div class="theory">
+
+<h2>Types of Constructors</h2>
+
+<h3>1. Default Constructor (No-Arg)</h3>
+
+<pre>
+class Student {
+    String name;
+    int age;
+    
+    // Default constructor - no parameters
+    Student() {
+        name = "Unknown";
+        age = 0;
+    }
+}
+
+Student s = new Student();  // name="Unknown", age=0
+</pre>
+
+<h3>2. Parameterized Constructor</h3>
+
+<pre>
+class Student {
+    String name;
+    int age;
+    
+    Student(String n, int a) {
+        name = n;
+        age = a;
+    }
+}
+
+Student s = new Student("John", 20);
+</pre>
+
+<h3>3. Constructor Overloading</h3>
+
+<p>Multiple constructors with different parameters:</p>
+
+<pre>
+class Student {
+    String name;
+    int age;
+    String course;
+    
+    // Constructor 1 - no args
+    Student() {
+        this("Unknown", 0, "None");
+    }
+    
+    // Constructor 2 - two args
+    Student(String name, int age) {
+        this(name, age, "None");
+    }
+    
+    // Constructor 3 - all args
+    Student(String name, int age, String course) {
+        this.name = name;
+        this.age = age;
+        this.course = course;
+    }
+}
+
+// Different calls
+Student s1 = new Student();              // Unknown, 0, None
+Student s2 = new Student("John", 20);    // John, 20, None
+Student s3 = new Student("Jane", 21, "CS"); // Jane, 21, CS
+</pre>
+
+</div>
+
+<div class="theory">
+
+<h2>The this Keyword</h2>
+
+<p>Used to refer to current object or call another constructor:</p>
+
+<pre>
+class Box {
+    double width, height, depth;
+    
+    // Using this to call another constructor
+    Box() {
+        this(1, 1, 1);  // Calls Box(double, double, double)
+    }
+    
+    Box(double w, double h, double d) {
+        width = w;
+        height = h;
+        depth = d;
+    }
+    
+    // Using this to refer to instance variables
+    void setDimensions(double width, double height, double depth) {
+        this.width = width;    // this.width = instance variable
+        this.height = height; // this.height = instance variable
+        this.depth = depth;   // this.depth = instance variable
+    }
+}
+</pre>
+
+</div>
+
+<div class="theory">
+
+<h2>Constructor Chaining</h2>
+
+<p>Calling one constructor from another:</p>
+
+<pre>
+class Employee {
+    String name;
+    int salary;
+    String department;
+    
+    Employee() {
+        this("Unknown", 50000);  // Calls parameterized constructor
+    }
+    
+    Employee(String name, int salary) {
+        this(name, salary, "IT"); // Calls 3-parameter constructor
+    }
+    
+    Employee(String name, int salary, String dept) {
+        this.name = name;
+        this.salary = salary;
+        this.department = dept;
+    }
+}
+</pre>
+
+</div>
+
+<div class="theory">
+
+<h2>Copy Constructor</h2>
+
+<p>Creating a new object from an existing object:</p>
+
+<pre>
+class Car {
+    String brand;
+    int year;
+    
+    Car(String b, int y) {
+        brand = b;
+        year = y;
+    }
+    
+    // Copy constructor
+    Car(Car c) {
+        this.brand = c.brand;
+        this.year = c.year;
+    }
+}
+
+Car c1 = new Car("Toyota", 2020);
+Car c2 = new Car(c1);  // Creates copy of c1
+</pre>
+
+</div>
+
+<div class="theory">
+
+<h2>Constructors vs Methods</h2>
+
+<table style="width:100%; border-collapse:collapse; margin:20px 0;">
+<tr style="border-bottom:1px solid rgba(255,255,255,0.2);">
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Aspect</th>
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Constructor</th>
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Method</th>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">Name</td>
+<td style="padding:12px; color:#aaa;">Same as class name</td>
+<td style="padding:12px; color:#aaa;">Any valid name</td>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">Return Type</td>
+<td style="padding:12px; color:#aaa;">None (not even void)</td>
+<td <td style="padding:12px; color:#aaa;">Required (void, int, etc.)</td>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">Purpose</td>
+<td style="padding:12px; color:#aaa;">Initialize object</td>
+<td style="padding:12px; color:#aaa;">Perform operation</td>
+</tr>
+<tr>
+<td style="padding:12px; color:#aaa;">Called</td>
+<td style="padding:12px; color:#aaa;">When object is created</td>
+<td style="padding:12px; color:#aaa;">Explicitly called</td>
+</tr>
+</table>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>Built with curiosity and code.</p>
+<p class="signature">MAAI</p>
+
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Learning Guide</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI!<br>Ask me about Java Constructors, constructor overloading, or this keyword!
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+
+</html>
+

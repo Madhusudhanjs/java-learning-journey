@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Java Strings</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<div class="background">
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+</div>
+
+<header class="navbar">
+
+<div class="logo">☕ Java Journey</div>
+
+<nav class="nav-links">
+
+<a href="../index.html">Journey</a>
+<a href="variables.html">Variables</a>
+<a href="operators.html">Operators</a>
+<a href="methods.html">Methods</a>
+<a href="strings.html">Strings</a>
+<a href="constructors.html">Constructors</a>
+<a href="static.html">Static</a>
+<a href="access-modifiers.html">Access</a>
+<a href="interfaces.html">Interfaces</a>
+<a href="oop.html">OOP</a>
+<a href="exceptions.html">Exceptions</a>
+<a href="threads.html">Threads</a>
+<a href="jvm.html">JVM</a>
+<a href="interview.html">Interview</a>
+
+</nav>
+
+</header>
+
+
+<section class="page">
+
+<h1>Java Strings</h1>
+
+<p>
+Strings are objects in Java that represent a sequence of characters. They are immutable - once created, cannot be changed.
+</p>
+
+<div class="theory">
+
+<h2>How Strings Work</h2>
+
+<pre>
+// Two ways to create String
+String s1 = "Hello";        // String literal - goes to String Pool
+String s2 = new String("Hello");  // Creates new object in Heap
+
+// String Pool - saves memory
+String a = "Java";
+String b = "Java";  
+// a and b point to SAME object in String Pool!
+
+String c = new String("Java");
+// c points to different object in Heap
+</pre>
+
+<div class="memory-visual" style="margin:30px 0; padding:25px; background:rgba(0,0,0,0.3); border-radius:12px;">
+
+<h3 style="color:#9b7ed9; margin-bottom:20px;">String Pool Visual</h3>
+
+<div style="display:flex; gap:30px; justify-content:center; flex-wrap:wrap;">
+
+<div style="text-align:center;">
+<div style="padding:15px 30px; background:#2a2a2a; border:2px solid #9b7ed9; border-radius:8px; margin-bottom:10px;">"Java"</div>
+<div style="color:#aaa; font-size:12px;">String Pool</div>
+<div style="margin-top:15px;">
+<div style="padding:8px 20px; background:rgba(95, 168, 211, 0.2); border-radius:5px; color:#5fa8d3; font-size:13px;">a → 0x001</div>
+<div style="padding:8px 20px; background:rgba(95, 168, 211, 0.2); border-radius:5px; color:#5fa8d3; font-size:13px; margin-top:5px;">b → 0x001</div>
+</div>
+</div>
+
+<div style="text-align:center; margin-top:30px;">
+<div style="padding:15px 30px; background:#1a1a1a; border:2px solid #5fbf7e; border-radius:8px; margin-bottom:10px;">new String("Java")</div>
+<div style="color:#aaa; font-size:12px;">Heap Memory</div>
+<div style="margin-top:15px;">
+<div style="padding:8px 20px; background:rgba(95, 191, 126, 0.2); border-radius:5px; color:#5fbf7e; font-size:13px;">c → 0x002</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="theory">
+
+<h2>String Methods</h2>
+
+<div class="methods-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:15px; margin:20px 0;">
+
+<div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:10px;">
+<h4 style="color:#5fa8d3; margin-bottom:10px;">length()</h4>
+<pre style="font-size:12px;">String s = "Hello";
+s.length();  // 5</pre>
+</div>
+
+<div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:10px;">
+<h4 style="color:#5fa8d3; margin-bottom:10px;">charAt()</h4>
+<pre style="font-size:12px;">s.charAt(0);  // 'H'
+s.charAt(4);  // 'o'</pre>
+</div>
+
+<div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:10px;">
+<h4 style="color:#5fa8d3; margin-bottom:10px;">toUpperCase()</h4>
+<pre style="font-size:12px;">s.toUpperCase();  // "HELLO"</pre>
+</div>
+
+<div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:10px;">
+<h4 style="color:#5fa8d3; margin-bottom:10px;">toLowerCase()</h4>
+<pre style="font-size:12px;">s.toLowerCase();  // "hello"</pre>
+</div>
+
+<div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:10px;">
+<h4 style="color:#5fa8d3; margin-bottom:10px;">trim()</h4>
+<pre style="font-size:12px;">"  Hello  ".trim();  // "Hello"</pre>
+</div>
+
+<div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:10px;">
+<h4 style="color:#5fa8d3; margin-bottom:10px;">substring()</h4>
+<pre style="font-size:12px;">"Hello".substring(1);    // "ello"
+"Hello".substring(1,4);  // "ell"</pre>
+</div>
+
+<div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:10px;">
+<h4 style="color:#5fa8d3; margin-bottom:10px;">replace()</h4>
+<pre style="font-size:12px;">"Hello".replace('l','p');    // " Heppo "
+"Hello".replace("lo"," ");  // "Hel "</pre>
+</div>
+
+<div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:10px;">
+<h4 style="color:#5fa8d3; margin-bottom:10px;">split()</h4>
+<pre style="font-size:12px;">"a,b,c".split(",");  
+// ["a","b","c"]</pre>
+</div>
+
+<div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:10px;">
+<h4 style="color:#5fa8d3; margin-bottom:10px;">indexOf()</h4>
+<pre style="font-size:12px;">"Hello".indexOf('l');   // 2
+"Hello".indexOf('z');  // -1 (not found)</pre>
+</div>
+
+<div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:10px;">
+<h4 style="color:#5fa8d3; margin-bottom:10px;">contains()</h4>
+<pre style="font-size:12px;">"Hello".contains("ell");  // true
+"Hello".contains("world"); // false</pre>
+</div>
+
+<div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:10px;">
+<h4 style="color:#5fa8d3; margin-bottom:10px;">equals()</h4>
+<pre style="font-size:12px;">"Hello".equals("hello");  // false
+"Hello".equals("Hello");  // true</pre>
+</div>
+
+<div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:10px;">
+<h4 style="color:#5fa8d3; margin-bottom:10px;">isEmpty()</h4>
+<pre style="font-size:12px;">"".isEmpty();     // true
+"Hello".isEmpty(); // false</pre>
+</div>
+
+</div>
+
+</div>
+
+<div class="theory">
+
+<h2>StringBuilder & StringBuffer</h2>
+
+<p>For frequent string modifications, use StringBuilder (faster) or StringBuffer (thread-safe):</p>
+
+<pre>
+// StringBuilder - Not synchronized (faster)
+StringBuilder sb = new StringBuilder("Hello");
+sb.append(" World");      // "Hello World"
+sb.insert(5, ",");       // "Hello, World"
+sb.reverse();             // "dlroW ,olleH"
+sb.delete(0, 5);         // " World"
+sb.replace(0, 5, "Hi");  // "Hi World"
+
+
+// StringBuffer - Synchronized (thread-safe)
+StringBuffer sf = new StringBuffer("Hello");
+sf.append(" World");  // Thread-safe operations
+</pre>
+
+<div style="margin-top:20px; padding:15px; background:rgba(95, 168, 211, 0.1); border-radius:8px;">
+<strong style="color:#5fa8d3;">💡 When to use:</strong><br>
+• <strong>String:</strong> When text rarely/never changes<br>
+• <strong>StringBuilder:</strong> Single-threaded, frequent modifications<br>
+• <strong>StringBuffer:</strong> Multi-threaded, frequent modifications
+</div>
+
+</div>
+
+<div class="theory">
+
+<h2>String Comparison</h2>
+
+<pre>
+String s1 = "Hello";
+String s2 = "Hello";
+String s3 = new String("Hello");
+
+// == compares REFERENCES
+s1 == s2   // true  (same object in pool)
+s1 == s3   // false (different objects)
+
+// .equals() compares CONTENT
+s1.equals(s2)   // true
+s1.equals(s3)   // true
+
+// .equalsIgnoreCase()
+"Hello".equalsIgnoreCase("hello")  // true
+</pre>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>Built with curiosity and code.</p>
+<p class="signature">MAAI</p>
+
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Learning Guide</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI!<br>Ask me about Java Strings, String Pool, or StringBuilder!
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+
+</html>
+

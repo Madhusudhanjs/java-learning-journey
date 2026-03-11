@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Preparation</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="background">
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+</div>
+
+<header class="navbar">
+<div class="logo">☕ Java Journey</div>
+<nav class="nav-links">
+<a href="../index.html" class="active">Journey</a>
+<div class="dropdown">
+<span class="dropbtn">Basics ▼</span>
+<div class="dropdown-content">
+<a href="variables.html">Variables & Data Types</a>
+<a href="operators.html">Operators</a>
+<a href="methods.html">Methods</a>
+<a href="strings.html">Strings</a>
+<a href="arrays.html">Arrays</a>
+</div>
+</div>
+<div class="dropdown">
+<span class="dropbtn">OOP ▼</span>
+<div class="dropdown-content">
+<a href="oop.html">OOP Concepts</a>
+<a href="constructors.html">Constructors</a>
+<a href="static.html">Static Keyword</a>
+<a href="access-modifiers.html">Access Modifiers</a>
+<a href="interfaces.html">Interfaces</a>
+</div>
+</div>
+<div class="dropdown">
+<span class="dropbtn">Advanced ▼</span>
+<div class="dropdown-content">
+<a href="stack-heap.html">Stack & Heap</a>
+<a href="exceptions.html">Exception Handling</a>
+<a href="threads.html">Multithreading</a>
+<a href="collections.html">Collections</a>
+<a href="jvm.html">JVM Internals</a>
+</div>
+</div>
+<div class="dropdown">
+<span class="dropbtn">Practice ▼</span>
+<div class="dropdown-content">
+<a href="interview.html">Interview Prep</a>
+<a href="cheatsheets.html">Cheat Sheets</a>
+<a href="timeline.html">My Journey</a>
+</div>
+</div>
+</nav>
+</header>
+
+<section class="page">
+<h1>Interview Preparation</h1>
+<p>Practice common Java interview questions with detailed answers.</p>
+
+<div class="interview-categories">
+<div class="interview-card"><h3>💼 OOP Concepts</h3><p>Master object-oriented programming fundamentals</p></div>
+<div class="interview-card"><h3>🧠 Memory & JVM</h3><p>Understand Java internals</p></div>
+<div class="interview-card"><h3>⚡ Multithreading</h3><p>Concurrency interview questions</p></div>
+<div class="interview-card"><h3>📦 Collections</h3><p>Arrays, Lists, Maps, and more</p></div>
+</div>
+
+<div class="theory">
+<h2>Practice Questions</h2>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q1: What is the difference between == and .equals()?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p>🔹 <code>==</code> compares references (memory addresses) for objects, but compares values for primitives</p>
+<p>🔹 <code>.equals()</code> compares content/values by default (for objects), but can be overridden</p>
+<pre>String s1 = new String("Hello");
+String s2 = new String("Hello");
+s1 == s2        // false (different objects)
+s1.equals(s2)   // true (same content)</pre>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q2: What is the difference between HashMap and Hashtable?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<table style="width:100%; text-align:left; color:#ccc;">
+<tr><th>HashMap</th><th>Hashtable</th></tr>
+<tr><td>Not synchronized</td><td>Synchronized (thread-safe)</td></tr>
+<tr><td>Allows null key & values</td><td>No null allowed</td></tr>
+<tr><td>Not legacy (Java 1.2)</td><td>Legacy class</td></tr>
+<tr><td>Faster</td><td>Slower</td></tr>
+</table>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q3: What is the difference between StringBuilder and StringBuffer?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p>🔹 <strong>StringBuilder:</strong> Not synchronized, faster, use when single-threaded</p>
+<p>🔹 <strong>StringBuffer:</strong> Synchronized, thread-safe, use when multiple threads</p>
+<pre>StringBuilder sb = new StringBuilder("Hello");
+sb.append(" World");
+
+StringBuffer sf = new StringBuffer("Hello");
+sf.append(" World");</pre>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q4: What is the difference between abstract class and interface?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<table style="width:100%; text-align:left; color:#ccc;">
+<tr><th>Interface</th><th>Abstract Class</th></tr>
+<tr><td>100% abstract</td><td>Can have concrete methods</td></tr>
+<tr><td>Multiple inheritance</td><td>Single inheritance</td></tr>
+<tr><td>No constructors</td><td>Can have constructors</td></tr>
+<tr><td>Java 8+ can have default methods</td><td>Cannot have default methods</td></tr>
+</table>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q5: What is polymorphism?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p>Polymorphism means "many forms" - the ability of an object to take on many forms.</p>
+<p>🔹 <strong>Runtime:</strong> Method overriding (via inheritance)</p>
+<p>🔹 <strong>Compile-time:</strong> Method overloading</p>
+<pre>Animal animal = new Dog(); // Runtime polymorphism
+animal.speak(); // Calls Dog's speak() method</pre>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q6: Explain the Java garbage collection process.</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p>GC automatically reclaims memory from objects no longer referenced:</p>
+<ul style="text-align:left; color:#ccc; margin-top:10px;">
+<li>🔹 Objects become eligible when no references point to them</li>
+<li>🔹 GC runs in background (daemon thread)</li>
+<li>🔹 Cannot force GC, but can suggest with System.gc()</li>
+<li>🔹 Different algorithms: Serial, Parallel, G1, ZGC</li>
+</ul>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q7: What is the difference between sleep() and wait()?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p>🔹 <strong>sleep():</strong> Static method, pauses for specified time, doesn't release lock</p>
+<p>🔹 <strong>wait():</strong> Instance method, releases lock, waits until notify()</p>
+<pre>// sleep - doesn't release lock
+Thread.sleep(1000);
+
+// wait - releases lock
+synchronized(lock) {
+    lock.wait();
+}</pre>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q8: What is a deadlock in Java?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p>A deadlock occurs when two or more threads are waiting for each other to release resources indefinitely.</p>
+<pre>// Example of potential deadlock
+class Deadlock {
+    Object lock1 = new Object();
+    Object lock2 = new Object();
+    
+    void method1() {
+        synchronized(lock1) {
+            synchronized(lock2) { }
+        }
+    }
+    
+    void method2() {
+        synchronized(lock2) {
+            synchronized(lock1) { }
+        }
+    }
+}</pre>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q9: What are the 4 pillars of OOP?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p>1. <strong>Encapsulation:</strong> Bundling data and methods, hiding internal details</p>
+<p>2. <strong>Inheritance:</strong> Child class acquires parent properties</p>
+<p>3. <strong>Polymorphism:</strong> Same interface, different implementations</p>
+<p>4. <strong>Abstraction:</strong> Hiding complexity, showing essentials</p>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q10: What is encapsulation and how is it achieved?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p>Encapsulation = Data hiding + Methods that operate on data</p>
+<p>How to achieve:</p>
+<pre>class BankAccount {
+    private double balance; // hidden
+    
+    public void deposit(double amt) {
+        if(amt > 0) balance += amt;
+    }
+}</pre>
+<p>✅ Use private fields + public getters/setters</p>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q11: What is inheritance? Types?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p>Child class acquires parent properties. Use <code>extends</code> keyword.</p>
+<p><strong>Types:</strong></p>
+<ul>
+<li><strong>Single:</strong> One parent → one child</li>
+<li><strong>Multilevel:</strong> Grandparent → parent → child</li>
+<li><strong>Hierarchical:</strong> One parent → multiple children</li>
+<li><strong>Hybrid:</strong> Combination of above</li>
+</ul>
+<p>Note: Java doesn't support multiple inheritance (use interfaces)</p>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q12: What is abstraction? Abstract class vs Interface?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p>Abstraction = Hiding complexity, showing only essentials</p>
+<p><strong>Abstract Class:</strong> Can have abstract + concrete methods, single inheritance</p>
+<p><strong>Interface:</strong> 100% abstract (before Java 8), multiple inheritance</p>
+<pre>abstract class Animal {
+    abstract void speak();
+    void sleep() { }
+}
+
+interface Drawable {
+    void draw();
+}</pre>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q13: What is the difference between ArrayList and LinkedList?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p>🔹 <strong>ArrayList:</strong> Array-based, fast random access, slow insert/delete</p>
+<p>🔹 <strong>LinkedList:</strong> Node-based, slow random access, fast insert/delete</p>
+<p>Use ArrayList for more reads, LinkedList for more modifications.</p>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q14: What is HashMap? How does it work?</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p>HashMap uses <strong>Hashing</strong> - converts keys to index using hashCode().</p>
+<p>🔹 Uses array + linked list (or tree) for collision</p>
+<p>🔹 O(1) average time for put/get</p>
+<pre>HashMap<String, Integer> map = new HashMap<>();
+map.put("Apple", 100);
+map.get("Apple"); // 100</pre>
+</div>
+</div>
+
+<div class="question-item" onclick="toggleQuestion(this)">
+<h4>Q15: Explain Stack vs Heap memory.</h4>
+<div class="answer">
+<p><strong>Answer:</strong></p>
+<p><strong>Stack:</strong></p>
+<ul>
+<li>Fast, LIFO</li>
+<li>Stores primitives, references, method calls</li>
+<li>Thread-specific</li>
+<li>Auto cleanup when method returns</li>
+</ul>
+<p><strong>Heap:</strong></p>
+<ul>
+<li>Slower, larger</li>
+<li>Stores all objects</li>
+<li>Shared across threads</li>
+<li>GC manages it</li>
+</ul>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer class="footer">
+<p>Built with curiosity and code.</p>
+<p class="signature">MAAI</p>
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Learning Guide</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI!<br>Ask me interview questions!
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="../script.js"></script>
+<script>
+// Initialize answers as hidden when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.answer').forEach(function(el) {
+        el.style.display = 'none';
+    });
+});
+</script>
+
+</body>
+</html>
+

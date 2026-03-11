@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stack vs Heap</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">Java Journey</div>
+
+<nav class="nav-links">
+
+<a href="../index.html">Home</a>
+<a href="variables.html">Variables</a>
+<a href="stack-heap.html">Stack</a>
+<a href="arrays.html">Arrays</a>
+<a href="oop.html">OOP</a>
+<a href="exceptions.html">Exceptions</a>
+<a href="threads.html">Threads</a>
+<a href="collections.html">Collections</a>
+<a href="jvm.html">JVM</a>
+<a href="interview.html">Interview</a>
+<a href="cheatsheets.html">Cheat Sheets</a>
+<a href="timeline.html">Timeline</a>
+
+</nav>
+
+</header>
+
+
+<section class="page-hero">
+
+<h1>Stack vs Heap Memory</h1>
+
+<p>
+Visualizing how Java methods create stack frames and how objects live in heap memory.
+</p>
+
+</section>
+
+
+<section class="theory">
+
+<h2>Stack Memory</h2>
+
+<p>
+
+Stack memory stores method calls and local variables.
+
+Each time a method runs, a **stack frame** is created.
+
+When the method finishes, the frame is removed from the stack.
+
+</p>
+
+<h2>Heap Memory</h2>
+
+<p>
+
+Heap memory stores objects created using the <strong>new</strong> keyword.
+
+Objects remain in heap until they are removed by the **Garbage Collector**.
+
+</p>
+
+</section>
+
+
+
+<section class="simulator">
+
+<h2>Method Call Simulation</h2>
+
+<div class="simulator-container">
+
+<div class="code-box">
+
+<h3>Java Code</h3>
+
+<pre>
+
+public static void main(){
+
+methodA();
+
+}
+
+static void methodA(){
+
+methodB();
+
+}
+
+static void methodB(){
+
+}
+
+</pre>
+
+<button class="btn" onclick="callMain()">Call main()</button>
+<button class="btn" onclick="callMethodA()">Call methodA()</button>
+<button class="btn" onclick="callMethodB()">Call methodB()</button>
+<button class="btn" onclick="returnMethod()">Return</button>
+
+</div>
+
+
+<div class="memory stack">
+
+<h3>Stack</h3>
+
+<div id="stackFrames"></div>
+
+</div>
+
+
+<div class="memory heap">
+
+<h3>Heap</h3>
+
+<div id="heapObjects"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>Learning Java Internals</p>
+<p class="signature">MAAI</p>
+
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Java Learning Assistant</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI!<br>Ask me about stack vs heap memory!
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

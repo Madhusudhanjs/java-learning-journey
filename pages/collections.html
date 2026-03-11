@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Collections Framework</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<div class="background">
+<div class="layer layer1"></div>
+<div class="layer layer2"></div>
+<div class="layer layer3"></div>
+</div>
+
+<header class="navbar">
+
+<div class="logo">Java Journey</div>
+
+<nav class="nav-links">
+
+<a href="../index.html">Home</a>
+<a href="variables.html">Variables</a>
+<a href="stack-heap.html">Stack</a>
+<a href="arrays.html">Arrays</a>
+<a href="oop.html">OOP</a>
+<a href="exceptions.html">Exceptions</a>
+<a href="threads.html">Threads</a>
+<a href="collections.html">Collections</a>
+<a href="jvm.html">JVM</a>
+<a href="interview.html">Interview</a>
+<a href="cheatsheets.html">Cheat Sheets</a>
+<a href="timeline.html">Timeline</a>
+
+</nav>
+
+</header>
+
+
+<section class="page">
+
+<h1>Java Collections Framework</h1>
+
+<p>
+Learn about the rich collection classes in Java for storing and manipulating groups of objects.
+</p>
+
+<h2>Collection Hierarchy</h2>
+
+<div class="collection-visual">
+
+<div class="collection-box">
+<h4>List</h4>
+<p>Ordered, allows duplicates</p>
+<small>ArrayList, LinkedList</small>
+</div>
+
+<div class="collection-box">
+<h4>Set</h4>
+<p>No duplicates</p>
+<small>HashSet, TreeSet</small>
+</div>
+
+<div class="collection-box">
+<h4>Queue</h4>
+<p>FIFO order</p>
+<small>LinkedList, PriorityQueue</small>
+</div>
+
+<div class="collection-box">
+<h4>Map</h4>
+<p>Key-Value pairs</p>
+<small>HashMap, TreeMap</small>
+</div>
+
+</div>
+
+<div class="theory">
+
+<h2>ArrayList vs LinkedList</h2>
+
+<pre>
+// ArrayList - Fast random access, slow insertion/deletion
+ArrayList<String> list = new ArrayList<>();
+list.add("Apple");
+list.get(0); // O(1)
+
+// LinkedList - Fast insertion/deletion, slow random access
+LinkedList<String> linked = new LinkedList<>();
+linked.addFirst("Apple"); // O(1)
+</pre>
+
+<h2>HashMap vs HashSet</h2>
+
+<pre>
+// HashMap - Key-Value pairs
+HashMap<String, Integer> map = new HashMap<>();
+map.put("Apple", 1);
+map.get("Apple"); // O(1)
+
+// HashSet - Unique elements only
+HashSet<String> set = new HashSet<>();
+set.add("Apple");
+set.contains("Apple"); // O(1)
+</pre>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<p>Built with curiosity and code.</p>
+<p class="signature">MAAI</p>
+
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Java Learning Assistant</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI!<br>Ask me about Java Collections!
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

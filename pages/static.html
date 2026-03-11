@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Java Static Keyword</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<div class="background">
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+</div>
+
+<header class="navbar">
+
+<div class="logo">☕ Java Journey</div>
+
+<nav class="nav-links">
+
+<a href="../index.html">Journey</a>
+<a href="variables.html">Variables</a>
+<a href="operators.html">Operators</a>
+<a href="methods.html">Methods</a>
+<a href="strings.html">Strings</a>
+<a href="constructors.html">Constructors</a>
+<a href="static.html">Static</a>
+<a href="access-modifiers.html">Access</a>
+<a href="interfaces.html">Interfaces</a>
+<a href="oop.html">OOP</a>
+<a href="exceptions.html">Exceptions</a>
+<a href="threads.html">Threads</a>
+<a href="jvm.html">JVM</a>
+<a href="interview.html">Interview</a>
+
+</nav>
+
+</header>
+
+
+<section class="page">
+
+<h1>Java Static Keyword</h1>
+
+<p>
+The <code>static</code> keyword belongs to the class rather than instances. Static members are shared across all objects.
+</p>
+
+<div class="theory">
+
+<h2>Static Variables</h2>
+
+<p>
+Static variables are also called class variables. Only one copy exists per class, shared by all objects.
+</p>
+
+<pre>
+class Student {
+    String name;           // Instance variable - each object has its own
+    int age;               // Instance variable
+    static String school;  // Static variable - shared by all
+    
+    Student(String n, int a) {
+        name = n;
+        age = a;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Set static variable once
+        Student.school = "ABC High School";
+        
+        Student s1 = new Student("John", 20);
+        Student s2 = new Student("Jane", 21);
+        
+        System.out.println(s1.school);  // ABC High School
+        System.out.println(s2.school);  // ABC High School
+        System.out.println(Student.school);  // ABC High School
+    }
+}
+</pre>
+
+<div style="margin-top:20px; padding:20px; background:rgba(95, 191, 126, 0.1); border-radius:10px;">
+<strong style="color:#5fbf7e;">💡 Real Example:</strong> A counter that tracks how many objects of a class are created!
+</div>
+
+</div>
+
+<div class="theory">
+
+<h2>Static Methods</h2>
+
+<p>
+Static methods belong to the class, not to instances. Can be called without creating an object.
+</p>
+
+<pre>
+class MathUtils {
+    // Static method - no object needed
+    public static int add(int a, int b) {
+        return a + b;
+    }
+    
+    public static int multiply(int a, int b) {
+        return a * b;
+    }
+    
+    // Instance method - requires object
+    public int subtract(int a, int b) {
+        return a - b;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Call static methods without creating object
+        int sum = MathUtils.add(5, 3);       // 8
+        int product = MathUtils.multiply(4, 2);  // 8
+        
+        // Instance method needs object
+        MathUtils util = new MathUtils();
+        int diff = util.subtract(10, 4);  // 6
+    }
+}
+</pre>
+
+<div style="margin-top:20px; padding:15px; background:rgba(255, 100, 100, 0.1); border-radius:8px; border-left:3px solid #ff6b6b;">
+<strong style="color:#ff6b6b;">⚠️ Restrictions:</strong> Static methods can only directly call other static methods and access static variables. They cannot use <code>this</code> or <code>super</code>.
+</div>
+
+</div>
+
+<div class="theory">
+
+<h2>Static Block</h2>
+
+<p>
+Executed once when the class is loaded into memory. Used to initialize static variables.
+</pre>
+
+<pre>
+class Database {
+    static String url;
+    static String username;
+    static String password;
+    
+    // Static block - runs once when class loads
+    static {
+        System.out.println("Loading database configuration...");
+        url = "jdbc:mysql://localhost:3306/mydb";
+        username = "admin";
+        password = "password123";
+    }
+    
+    static void connect() {
+        System.out.println("Connecting to: " + url);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Static block runs here automatically
+        Database.connect();
+    }
+}
+
+// Output:
+// Loading database configuration...
+// Connecting to: jdbc:mysql://localhost:3306/mydb
+</pre>
+
+</div>
+
+<div class="theory">
+
+<h2>Static Nested Class</h2>
+
+<p>
+A static class nested inside another class. Can be instantiated without an instance of the outer class.
+</p>
+
+<pre>
+class Outer {
+    static String outerVar = "Outer";
+    
+    // Static nested class
+    static class Inner {
+        String innerVar = "Inner";
+        
+        void display() {
+            System.out.println(outerVar);  // Can access static members
+            System.out.println(innerVar);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Create inner class object without outer object
+        Outer.Inner obj = new Outer.Inner();
+        obj.display();
+    }
+}
+</pre>
+
+<div style="margin-top:20px; padding:15px; background:rgba(95, 168, 211, 0.1); border-radius:8px;">
+<strong style="color:#5fa8d3;">💡 Note:</strong> Unlike static classes, regular (inner) classes require an instance of the outer class to exist.
+</div>
+
+</div>
+
+<div class="theory">
+
+<h2>Static vs Instance</h2>
+
+<table style="width:100%; border-collapse:collapse; margin:20px 0;">
+<tr style="border-bottom:1px solid rgba(255,255,255,0.2);">
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Aspect</th>
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Static</th>
+<th style="padding:12px; text-align:left; color:#5fa8d3;">Instance</th>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">Memory</td>
+<td style="padding:12px; color:#aaa;">One copy per class</td>
+<td style="padding:12px; color:#aaa;">One copy per object</td>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">Access</td>
+<td style="padding:12px; color:#aaa;">ClassName.method()</td>
+<td style="padding:12px; color:#aaa;">object.method()</td>
+</tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+<td style="padding:12px; color:#aaa;">When loaded</td>
+<td style="padding:12px; color:#aaa;">Class loading time</td>
+<td style="padding:12px; color:#aaa;">Object creation time</td>
+</tr>
+<tr>
+<td style="padding:12px; color:#aaa;">this/super</td>
+<td style="padding:12px; color:#aaa;">Cannot use</td>
+<td style="padding:12px; color:#aaa;">Can use</td>
+</tr>
+</table>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>Built with curiosity and code.</p>
+<p class="signature">MAAI</p>
+
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Learning Guide</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI!<br>Ask me about Static variables, methods, blocks, or the difference between static and instance!
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+
+</html>
+

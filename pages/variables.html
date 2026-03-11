@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Java Variables & Memory</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">Java Journey</div>
+
+<nav class="nav-links">
+
+<a href="../index.html">Home</a>
+<a href="variables.html">Variables</a>
+<a href="stack-heap.html">Stack</a>
+<a href="arrays.html">Arrays</a>
+<a href="oop.html">OOP</a>
+<a href="exceptions.html">Exceptions</a>
+<a href="threads.html">Threads</a>
+<a href="timeline.html">Timeline</a>
+
+</nav>
+
+</header>
+
+
+<!-- PAGE TITLE -->
+
+<section class="page-hero">
+
+<h1>Java Variables & Memory</h1>
+
+<p>
+Understand how Java stores variables inside Stack and Heap memory.
+</p>
+
+</section>
+
+
+<!-- THEORY -->
+
+<section class="theory">
+
+<h2>What is a Variable?</h2>
+
+<p>
+
+A variable is a container that stores a value in memory.
+
+When Java executes a program, the JVM allocates memory for variables depending on their type.
+
+</p>
+
+<pre>
+int x = 10;
+Person p = new Person();
+</pre>
+
+<p>
+
+Primitive variables are stored directly in Stack memory.
+
+Objects are stored in Heap memory while the reference is stored in the Stack.
+
+</p>
+
+</section>
+
+
+<!-- SIMULATOR -->
+
+<section class="simulator">
+
+<h2>Java Memory Simulator</h2>
+
+<div class="simulator-container">
+
+
+<!-- CODE -->
+
+<div class="code-box">
+
+<h3>Java Code</h3>
+
+<pre id="javaCode">
+
+int x = 10;
+int y = 20;
+
+Person p = new Person();
+
+</pre>
+
+<button class="btn" onclick="runPrimitive()">
+Create Primitive Variables
+</button>
+
+<button class="btn" onclick="createObject()">
+Create Object
+</button>
+
+</div>
+
+
+<!-- STACK -->
+
+<div class="memory stack">
+
+<h3>Stack Memory</h3>
+
+<div id="stackArea"></div>
+
+</div>
+
+
+<!-- HEAP -->
+
+<div class="memory heap">
+
+<h3>Heap Memory</h3>
+
+<div id="heapArea"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>Learning Java Internals</p>
+<p class="signature">MAAI</p>
+
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Java Learning Assistant</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI!<br>Ask me about Java memory, variables, or any concept!
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

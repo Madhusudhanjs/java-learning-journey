@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Learning Timeline</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<div class="background">
+<div class="layer layer1"></div>
+<div class="layer layer2"></div>
+<div class="layer layer3"></div>
+</div>
+
+<header class="navbar">
+
+<div class="logo">Java Journey</div>
+
+<nav class="nav-links">
+
+<a href="../index.html">Home</a>
+<a href="variables.html">Variables</a>
+<a href="stack-heap.html">Stack</a>
+<a href="arrays.html">Arrays</a>
+<a href="oop.html">OOP</a>
+<a href="exceptions.html">Exceptions</a>
+<a href="threads.html">Threads</a>
+<a href="collections.html">Collections</a>
+<a href="jvm.html">JVM</a>
+<a href="interview.html">Interview</a>
+<a href="cheatsheets.html">Cheat Sheets</a>
+<a href="timeline.html">Timeline</a>
+
+</nav>
+
+</header>
+
+
+<section class="page">
+
+<h1>My Java Learning Journey</h1>
+
+<p>
+A roadmap from Java beginner to understanding JVM internals.
+</p>
+
+<div class="journey-timeline" style="margin-top:60px;">
+
+<div class="timeline-item" onclick="highlightTimeline(1)">
+<div class="timeline-marker" style="width:20px; height:20px; background:#4da3ff; border-radius:50%; position:absolute; left:-40px; top:5px;"></div>
+<h3>Day 1-5: Java Basics</h3>
+<p>Setting up JDK, writing first program, understanding syntax.</p>
+<span class="timeline-tag" style="display:inline-block; padding:5px 15px; background:rgba(77,163,255,0.2); border-radius:20px; font-size:12px; margin-top:10px;">BEGINNER</span>
+</div>
+
+<div class="timeline-item" onclick="highlightTimeline(2)">
+<div class="timeline-marker" style="width:20px; height:20px; background:#7b5cff; border-radius:50%; position:absolute; left:-40px; top:5px;"></div>
+<h3>Day 6-10: Variables & Memory</h3>
+<p>Understanding primitive types, references, stack and heap.</p>
+<span class="timeline-tag" style="display:inline-block; padding:5px 15px; background:rgba(123,92,255,0.2); border-radius:20px; font-size:12px; margin-top:10px;">INTERMEDIATE</span>
+</div>
+
+<div class="timeline-item" onclick="highlightTimeline(3)">
+<div class="timeline-marker" style="width:20px; height:20px; background:#00ffaa; border-radius:50%; position:absolute; left:-40px; top:5px;"></div>
+<h3>Day 11-15: Arrays & Collections</h3>
+<p>Arrays, ArrayList, understanding contiguous memory.</p>
+<span class="timeline-tag" style="display:inline-block; padding:5px 15px; background:rgba(0,255,170,0.2); border-radius:20px; font-size:12px; margin-top:10px;">INTERMEDIATE</span>
+</div>
+
+<div class="timeline-item" onclick="highlightTimeline(4)">
+<div class="timeline-marker" style="width:20px; height:20px; background:#ff6b6b; border-radius:50%; position:absolute; left:-40px; top:5px;"></div>
+<h3>Day 16-20: OOP Concepts</h3>
+<p>Classes, objects, inheritance, polymorphism, encapsulation.</p>
+<span class="timeline-tag" style="display:inline-block; padding:5px 15px; background:rgba(255,107,107,0.2); border-radius:20px; font-size:12px; margin-top:10px;">ADVANCED</span>
+</div>
+
+<div class="timeline-item" onclick="highlightTimeline(5)">
+<div class="timeline-marker" style="width:20px; height:20px; background:#ffc764; border-radius:50%; position:absolute; left:-40px; top:5px;"></div>
+<h3>Day 21-25: Exception Handling</h3>
+<p>Try-catch-finally, checked vs unchecked exceptions.</p>
+<span class="timeline-tag" style="display:inline-block; padding:5px 15px; background:rgba(255,199,100,0.2); border-radius:20px; font-size:12px; margin-top:10px;">ADVANCED</span>
+</div>
+
+<div class="timeline-item" onclick="highlightTimeline(6)">
+<div class="timeline-marker" style="width:20px; height:20px; background:#ff9ff3; border-radius:50%; position:absolute; left:-40px; top:5px;"></div>
+<h3>Day 26-30: Multithreading</h3>
+<p>Thread creation, synchronization, concurrent execution.</p>
+<span class="timeline-tag" style="display:inline-block; padding:5px 15px; background:rgba(255,159,243,0.2); border-radius:20px; font-size:12px; margin-top:10px;">EXPERT</span>
+</div>
+
+</div>
+
+<div class="theory" style="margin-top:60px;">
+
+<h2>Learning Tips</h2>
+
+<ul style="text-align:left; color:#ccc; line-height:2; margin-top:20px;">
+<li>📚 Practice coding daily, even if just 30 minutes</li>
+<li>🔍 Use VisualVM to see threads and memory in action</li>
+<li>🎯 Build small projects to apply concepts</li>
+<li>💡 Explain concepts to others - teaching is learning</li>
+<li>🔧 Use IDE debuggers to step through code</li>
+</ul>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<p>Built with curiosity and code.</p>
+<p class="signature">MAAI</p>
+
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Java Learning Assistant</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI!<br>Ask me about your learning journey!
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

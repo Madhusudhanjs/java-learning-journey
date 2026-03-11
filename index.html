@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Learning Journey</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="background">
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+</div>
+
+<header class="navbar">
+<div class="logo">☕ Java Journey</div>
+<nav class="nav-links">
+<a href="index.html" class="active">Journey</a>
+<div class="dropdown">
+<span class="dropbtn">Basics ▼</span>
+<div class="dropdown-content">
+<a href="pages/variables.html">Variables & Data Types</a>
+<a href="pages/operators.html">Operators</a>
+<a href="pages/methods.html">Methods</a>
+<a href="pages/strings.html">Strings</a>
+<a href="pages/arrays.html">Arrays</a>
+</div>
+</div>
+<div class="dropdown">
+<span class="dropbtn">OOP ▼</span>
+<div class="dropdown-content">
+<a href="pages/oop.html">OOP Concepts</a>
+<a href="pages/constructors.html">Constructors</a>
+<a href="pages/static.html">Static Keyword</a>
+<a href="pages/access-modifiers.html">Access Modifiers</a>
+<a href="pages/interfaces.html">Interfaces</a>
+</div>
+</div>
+<div class="dropdown">
+<span class="dropbtn">Advanced ▼</span>
+<div class="dropdown-content">
+<a href="pages/stack-heap.html">Stack & Heap</a>
+<a href="pages/exceptions.html">Exception Handling</a>
+<a href="pages/threads.html">Multithreading</a>
+<a href="pages/collections.html">Collections</a>
+<a href="pages/jvm.html">JVM Internals</a>
+</div>
+</div>
+<div class="dropdown">
+<span class="dropbtn">Practice ▼</span>
+<div class="dropdown-content">
+<a href="pages/interview.html">Interview Prep</a>
+<a href="pages/cheatsheets.html">Cheat Sheets</a>
+<a href="pages/timeline.html">My Journey</a>
+</div>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-bg">
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+<div class="glow-orb orb3"></div>
+</div>
+<div class="hero-content">
+<h1>Java Learning Journey</h1>
+<p>Travel through the world of Java — from fundamentals to advanced internals. Each stop unlocks deeper understanding.</p>
+<a href="#journey-path" class="btn">Start Your Journey →</a>
+</div>
+</section>
+
+<!-- JAVA HISTORY -->
+<section class="java-history">
+<h2>📜 The Story of Java</h2>
+
+<div class="history-timeline">
+<div class="history-item">
+<div class="history-year">1991</div>
+<div class="history-content">
+<h3>🚀 The Beginning</h3>
+<p>James Gosling and his team at Sun Microsystems started a project called "Oak" (later renamed Java) with the goal of creating a language for consumer electronics like TVs and VCRs.</p>
+</div>
+</div>
+
+<div class="history-item">
+<div class="history-year">1995</div>
+<div class="history-content">
+<h3>🌐 The Internet Boom</h3>
+<p>Java was re-targeted for the emerging internet. The ability to write "write once, run anywhere" applets made Java perfect for the web. First released on May 23, 1995!</p>
+</div>
+</div>
+
+<div class="history-item">
+<div class="history-year">1996</div>
+<div class="history-content">
+<h3>📦 JDK 1.0</h3>
+<p>First official Java Development Kit released. Java 1.0 had the famous "Write Once, Run Anywhere" promise.</p>
+</div>
+</div>
+
+<div class="history-item">
+<div class="history-year">2000</div>
+<div class="history-content">
+<h3>☕ Java 2 (J2SE 1.3)</h3>
+<p>Java 2 platform launched with Swing GUI, collections framework, and hot spot JVM - turning point for enterprise adoption.</p>
+</div>
+</div>
+
+<div class="history-item">
+<div class="history-year">2004</div>
+<div class="history-content">
+<h3>⚡ Java 5 (Tiger)</h3>
+<p>Major update! Added generics, annotations, autoboxing, enums, varargs, and enhanced for loop. This changed Java forever.</p>
+</div>
+</div>
+
+<div class="history-item">
+<div class="history-year">2014</div>
+<div class="history-content">
+<h3>🎯 Java 8</h3>
+<p>Revolutionary release! Lambda expressions, streams, Optional, new Date/Time API. Most developers still use Java 8 today!</p>
+</div>
+</div>
+
+<div class="history-item">
+<div class="history-year">2017</div>
+<div class="history-content">
+<h3>🔄 Java 9</h3>
+<p>Module system (Project Jigsaw) introduced. Moving away from monolithic JDK to modular architecture.</p>
+</div>
+</div>
+
+<div class="history-item">
+<div class="history-year">2023</div>
+<div class="history-content">
+<h3>⚡ Java 21</h3>
+<p>Latest LTS! Virtual threads, pattern matching, records, and many modern features. Java continues to evolve!</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WHY JAVA IS SPECIAL -->
+<section class="why-java">
+<h2>💡 Why Java is Different?</h2>
+
+<div class="java-features">
+<div class="feature-card">
+<div class="feature-icon">🌍</div>
+<h3>Write Once, Run Anywhere</h3>
+<p>Java compiles to bytecode that runs on any device with JVM. No recompilation needed for different platforms!</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">☕</div>
+<h3>Object-Oriented from Core</h3>
+<p>Everything in Java is an object (except primitives). Pure OOP philosophy unlike C++ which supports both procedural and OOP.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">🛡️</div>
+<h3>Built-in Security</h3>
+<p>No pointer arithmetic, automatic memory management, bytecode verification, and security managers protect from malicious code.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">🔄</div>
+<h3>Automatic Memory Management</h3>
+<p>Garbage Collector automatically reclaims unused memory. No manual free() calls like C/C++!</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">⚡</div>
+<h3>Multi-threaded by Design</h3>
+<p>Built-in threading support from day one. Thread class, Runnable interface, synchronized blocks - all core to Java.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">📚</div>
+<h3>Rich Standard Library</h3>
+<p>JDK includes thousands of classes for networking, IO, databases, web, concurrency, and more. "Don't reinvent the wheel!"</p>
+</div>
+</div>
+</section>
+
+<!-- JOURNEY PATH WITH JUMPING ANIMATION -->
+<section class="journey-path" id="journey-path">
+<h2>🗺️ Your Learning Path</h2>
+
+<div class="journey-visual">
+<div class="journey-road">
+<!-- Path Line -->
+<div class="path-line"></div>
+
+<!-- Character -->
+<div class="journey-character" id="journeyChar">
+🏃
+</div>
+
+<!-- Station 1: Variables -->
+<a href="pages/variables.html" class="path-station" data-station="1" onclick="jumpToStation(1)">
+<div class="station-dot"></div>
+<div class="station-content">
+<span class="station-number">01</span>
+<div class="station-icon">📦</div>
+<h3>Variables & Data Types</h3>
+<p>Primitives, references, and type system</p>
+</div>
+</a>
+
+<!-- Station 2: Memory -->
+<a href="pages/stack-heap.html" class="path-station" data-station="2">
+<div class="station-dot"></div>
+<div class="station-content">
+<span class="station-number">02</span>
+<div class="station-icon">🧠</div>
+<h3>Stack & Heap Memory</h3>
+<p>JVM memory model explained</p>
+</div>
+</a>
+
+<!-- Station 3: Arrays -->
+<a href="pages/arrays.html" class="path-station" data-station="3">
+<div class="station-dot"></div>
+<div class="station-content">
+<span class="station-number">03</span>
+<div class="station-icon">📊</div>
+<h3>Arrays</h3>
+<p>Contiguous memory and indexing</p>
+</div>
+</a>
+
+<!-- Station 4: OOP -->
+<a href="pages/oop.html" class="path-station" data-station="4">
+<div class="station-dot"></div>
+<div class="station-content">
+<span class="station-number">04</span>
+<div class="station-icon">🏗️</div>
+<h3>Object-Oriented Programming</h3>
+<p>Classes, objects, inheritance, polymorphism</p>
+</div>
+</a>
+
+<!-- Station 5: Exceptions -->
+<a href="pages/exceptions.html" class="path-station" data-station="5">
+<div class="station-dot"></div>
+<div class="station-content">
+<span class="station-number">05</span>
+<div class="station-icon">⚠️</div>
+<h3>Exception Handling</h3>
+<p>Try, catch, throw, and propagation</p>
+</div>
+</a>
+
+<!-- Station 6: Threads -->
+<a href="pages/threads.html" class="path-station" data-station="6">
+<div class="station-dot"></div>
+<div class="station-content">
+<span class="station-number">06</span>
+<div class="station-icon">⚡</div>
+<h3>Multithreading</h3>
+<p>Concurrency, synchronization, deadlock</p>
+</div>
+</a>
+
+<!-- Station 7: Collections -->
+<a href="pages/collections.html" class="path-station" data-station="7">
+<div class="station-dot"></div>
+<div class="station-content">
+<span class="station-number">07</span>
+<div class="station-icon">📚</div>
+<h3>Collections Framework</h3>
+<p>Lists, Sets, Maps, and algorithms</p>
+</div>
+</a>
+
+<!-- Station 8: JVM -->
+<a href="pages/jvm.html" class="path-station" data-station="8">
+<div class="station-dot"></div>
+<div class="station-content">
+<span class="station-number">08</span>
+<div class="station-icon">🔧</div>
+<h3>JVM Internals</h3>
+<p>Bytecode, class loader, garbage collection</p>
+</div>
+</a>
+</div>
+</div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="quick-links">
+<h2>Explore More</h2>
+<div class="link-cards">
+<a href="pages/interview.html" class="link-card">
+<span class="link-icon">💼</span>
+<h3>Interview Prep</h3>
+<p>100+ Java interview questions</p>
+</a>
+<a href="pages/cheatsheets.html" class="link-card">
+<span class="link-icon">📋</span>
+<h3>Cheat Sheets</h3>
+<p>Quick reference guides</p>
+</a>
+<a href="pages/timeline.html" class="link-card">
+<span class="link-icon">🗓️</span>
+<h3>My Journey</h3>
+<p>Learning progress timeline</p>
+</a>
+</div>
+</section>
+
+<footer>
+<p>Built with curiosity and code.</p>
+<p class="signature">MAAI</p>
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+<button class="ai-btn" onclick="toggleAIChat()">🤖</button>
+<div class="ai-chat" id="aiChat">
+<div class="ai-chat-header">
+<h3>MAAI - Learning Guide</h3>
+<button class="ai-close" onclick="toggleAIChat()">×</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+<div class="ai-message ai">
+👋 Hi! I'm MAAI, your AI learning guide!<br><br>
+I can help you understand:<br>
+• Java history & why it's unique<br>
+• Variables & Data Types<br>
+• Stack vs Heap Memory<br>
+• OOP (All 4 pillars in depth!)<br>
+• Exception Handling<br>
+• Multithreading<br>
+• Collections<br>
+• JVM Internals<br>
+• Interview Questions<br><br>
+Ask me anything! 🚀
+</div>
+</div>
+<div class="ai-input-area">
+<input type="text" class="ai-input" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="ai-send" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// Jumping animation when clicking station
+function jumpToStation(stationNum) {
+    const char = document.getElementById('journeyChar');
+    if (char) {
+        char.style.animation = 'jump 0.6s ease';
+        setTimeout(() => {
+            char.style.animation = '';
+        }, 600);
+    }
+}
+
+// Add jump animation to CSS dynamically
+const jumpStyle = document.createElement('style');
+jumpStyle.textContent = `
+    @keyframes jump {
+        0% { transform: translateY(0); }
+        30% { transform: translateY(-30px) rotate(-10deg); }
+        50% { transform: translateY(-15px) rotate(5deg); }
+        70% { transform: translateY(-25px) rotate(-5deg); }
+        100% { transform: translateY(0); }
+    }
+    
+    .journey-character {
+        position: absolute;
+        left: 5px;
+        font-size: 32px;
+        z-index: 10;
+        transition: top 0.5s ease;
+    }
+`;
+document.head.appendChild(jumpStyle);
+</script>
+
+</body>
+</html>
+
+
